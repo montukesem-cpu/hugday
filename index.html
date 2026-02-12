@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Hug Day, Vidu 🤗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber: #ff9a56;
+            --warm-orange: #ff6b35;
+            --soft-peach: #ffe5d9;
+            --cream: #fff9f5;
+            --brown: #5e3023;
+            --gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #fff4e6 0%, #ffe5d9 50%, #ffd6c9 100%);
+            color: var(--brown);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated warm glow background */
+        .glow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float-glow 20s infinite ease-in-out;
+        }
+
+        .glow:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: var(--amber);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .glow:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: var(--warm-orange);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .glow:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: var(--soft-peach);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float-glow {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            25% {
+                transform: translate(50px, -50px);
+            }
+            50% {
+                transform: translate(-30px, 30px);
+            }
+            75% {
+                transform: translate(30px, 50px);
+            }
+        }
+
+        /* Floating hug emojis */
+        .hugs-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hug-emoji {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: rise 12s infinite ease-in-out;
+        }
+
+        .hug-emoji:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .hug-emoji:nth-child(2) { left: 35%; animation-delay: 2s; font-size: 25px; }
+        .hug-emoji:nth-child(3) { left: 55%; animation-delay: 4s; font-size: 35px; }
+        .hug-emoji:nth-child(4) { left: 75%; animation-delay: 1s; font-size: 28px; }
+        .hug-emoji:nth-child(5) { left: 25%; animation-delay: 6s; font-size: 32px; }
+        .hug-emoji:nth-child(6) { left: 65%; animation-delay: 3s; font-size: 26px; }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(180deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            animation: fadeInScale 1.2s ease-out;
+        }
+
+        .hug-icon {
+            font-size: 140px;
+            display: inline-block;
+            animation: squeeze 3s infinite ease-in-out;
+            filter: drop-shadow(0 15px 40px rgba(255, 107, 53, 0.3));
+            margin-bottom: 20px;
+        }
+
+        @keyframes squeeze {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(0.9) rotate(-5deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+            75% {
+                transform: scale(0.95) rotate(-3deg);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Righteous', cursive;
+            font-size: 80px;
+            background: linear-gradient(135deg, var(--warm-orange), var(--amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            animation: fadeInScale 1.2s ease-out 0.3s backwards;
+        }
+
+        .hero .tagline {
+            font-size: 32px;
+            color: var(--warm-orange);
+            font-weight: 600;
+            margin-top: 15px;
+            animation: fadeInScale 1.2s ease-out 0.6s backwards;
+        }
+
+        /* Love letter card */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 70px 60px;
+            margin: 50px 0;
+            box-shadow: 0 25px 70px rgba(255, 107, 53, 0.2);
+            border: 2px solid rgba(255, 154, 86, 0.2);
+            animation: fadeInUp 1.2s ease-out 0.9s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::before {
+            content: '🤗';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.03;
+            top: -50px;
+            right: -80px;
+            transform: rotate(15deg);
+        }
+
+        .love-letter > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .love-letter h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 46px;
+            background: linear-gradient(135deg, var(--warm-orange), var(--amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .love-letter p {
+            font-size: 26px;
+            line-height: 1.9;
+            color: #3a3a3a;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .love-letter .highlight {
+            color: var(--warm-orange);
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 30px;
+            font-style: italic;
+            color: var(--warm-orange);
+            margin-top: 45px;
+            font-weight: 700;
+        }
+
+        /* Hug reasons section */
+        .hug-reasons {
+            margin: 70px 0;
+            animation: fadeInUp 1.2s ease-out 1.2s backwards;
+        }
+
+        .hug-reasons h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 52px;
+            background: linear-gradient(135deg, var(--warm-orange), var(--amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 244, 230, 0.9));
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 45px 35px;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 154, 86, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 154, 86, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .reason-card:hover::before {
+            left: 100%;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(255, 107, 53, 0.25);
+            border-color: var(--amber);
+        }
+
+        .reason-icon {
+            font-size: 56px;
+            margin-bottom: 25px;
+            display: block;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        .reason-card:nth-child(1) .reason-icon { animation-delay: 0s; }
+        .reason-card:nth-child(2) .reason-icon { animation-delay: 0.2s; }
+        .reason-card:nth-child(3) .reason-icon { animation-delay: 0.4s; }
+        .reason-card:nth-child(4) .reason-icon { animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .reason-card h3 {
+            font-family: 'Righteous', cursive;
+            font-size: 28px;
+            color: var(--warm-orange);
+            margin-bottom: 18px;
+        }
+
+        .reason-card p {
+            font-size: 20px;
+            line-height: 1.7;
+            color: #4a4a4a;
+        }
+
+        /* Hug counter */
+        .hug-counter {
+            background: linear-gradient(135deg, var(--warm-orange), var(--amber));
+            border-radius: 40px;
+            padding: 60px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 25px 70px rgba(255, 107, 53, 0.35);
+            animation: fadeInUp 1.2s ease-out 1.5s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hug-counter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hug-counter > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hug-counter h3 {
+            font-family: 'Righteous', cursive;
+            font-size: 36px;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hug-count {
+            font-size: 90px;
+            font-weight: 700;
+            font-family: 'Righteous', cursive;
+            margin: 25px 0;
+            text-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+            }
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8));
+            }
+        }
+
+        .hug-counter p {
+            font-size: 24px;
+            opacity: 0.95;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Interactive hug button */
+        .hug-button-section {
+            text-align: center;
+            margin: 60px 0;
+            animation: fadeIn 1.2s ease-out 1.8s backwards;
+        }
+
+        .hug-button {
+            background: linear-gradient(135deg, var(--warm-orange), var(--amber));
+            color: white;
+            font-family: 'Righteous', cursive;
+            font-size: 28px;
+            padding: 25px 60px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hug-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .hug-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.4);
+        }
+
+        .hug-button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 70px 20px 50px;
+            animation: fadeIn 1.2s ease-out 2.1s backwards;
+        }
+
+        footer .footer-emoji {
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        footer p {
+            font-size: 24px;
+            color: var(--warm-orange);
+            margin: 12px 0;
+            font-weight: 600;
+        }
+
+        footer .small-text {
+            font-size: 18px;
+            opacity: 0.7;
+            margin-top: 35px;
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .hero .tagline {
+                font-size: 24px;
+            }
+
+            .hug-icon {
+                font-size: 100px;
+            }
+
+            .love-letter {
+                padding: 50px 35px;
+            }
+
+            .love-letter h2 {
+                font-size: 36px;
+            }
+
+            .love-letter p {
+                font-size: 22px;
+            }
+
+            .hug-count {
+                font-size: 70px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hug-button {
+                font-size: 24px;
+                padding: 20px 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated glow background -->
+    <div class="glow-container">
+        <div class="glow"></div>
+        <div class="glow"></div>
+        <div class="glow"></div>
+    </div>
+
+    <!-- Floating hug emojis -->
+    <div class="hugs-container">
+        <div class="hug-emoji">🤗</div>
+        <div class="hug-emoji">💛</div>
+        <div class="hug-emoji">🫂</div>
+        <div class="hug-emoji">🤗</div>
+        <div class="hug-emoji">💛</div>
+        <div class="hug-emoji">🫂</div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hug-icon">🤗</div>
+            <h1>HUG DAY</h1>
+            <p class="tagline">For Vidu, My Warmest Embrace</p>
+        </section>
+
+        <!-- Love Letter -->
+        <div class="love-letter">
+            <h2>My Dearest Bebe,</h2>
+            <p>
+                Your hugs are my <span class="highlight">safe haven</span>, the place where everything feels right. 
+                In your arms, I find comfort, joy, and a love so warm it melts away all my worries.
+            </p>
+            <p>
+                Every time I hold you, Dudu, time stands still. Your embrace is like coming home—
+                it's where I belong, where my heart finds peace, and where I feel completely loved.
+            </p>
+            <p>
+                Vidushi, you wrap me in warmth that goes beyond the physical. Your hugs heal my soul,
+                lift my spirits, and remind me that I have someone truly special in my life.
+            </p>
+            <p>
+                On this Hug Day, I want to hold you close and never let go. Thank you for being 
+                my <span class="highlight">comfort, my joy, my everything</span>.
+            </p>
+            <p class="signature">Forever wrapped in your love,<br>Your Everything 💛</p>
+        </div>
+
+        <!-- Why I Love Your Hugs -->
+        <section class="hug-reasons">
+            <h2>Why Your Hugs Are Everything</h2>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <span class="reason-icon">🌟</span>
+                    <h3>Pure Magic</h3>
+                    <p>Every hug from you feels like pure magic—it brightens my darkest days and makes the good ones even better.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">🏡</span>
+                    <h3>Feeling Home</h3>
+                    <p>Your arms are my home. No matter where we are, when you hug me, I'm exactly where I'm meant to be.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">💫</span>
+                    <h3>Instant Comfort</h3>
+                    <p>A single hug from you can make everything okay. You have this incredible power to heal me with just your embrace.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">✨</span>
+                    <h3>Endless Love</h3>
+                    <p>Every hug is a reminder of how much we mean to each other—a silent promise that we'll always be there for one another.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hug Counter -->
+        <div class="hug-counter">
+            <h3>Hugs Shared & Counting...</h3>
+            <div class="hug-count">∞</div>
+            <p>Because every moment with you deserves a warm embrace!</p>
+        </div>
+
+        <!-- Interactive Section -->
+        <div class="hug-button-section">
+            <button class="hug-button" id="hugBtn">Send Virtual Hug 🤗</button>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-emoji">🤗 💛 🫂 💛 🤗</div>
+            <p>In your arms, I've found my forever home</p>
+            <p class="small-text">Made with endless warmth on Hug Day 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Interactive hug button
+        const hugBtn = document.getElementById('hugBtn');
+        const hugIcon = document.querySelector('.hug-icon');
+        
+        hugBtn.addEventListener('click', function() {
+            // Animate the main hug icon
+            hugIcon.style.animation = 'none';
+            setTimeout(() => {
+                hugIcon.style.animation = 'squeeze 0.8s ease-in-out';
+            }, 10);
+            
+            // Create multiple floating hugs
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    createFloatingHug();
+                }, i * 100);
+            }
+            
+            // Button feedback
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 200);
+        });
+
+        function createFloatingHug() {
+            const hug = document.createElement('div');
+            hug.textContent = ['🤗', '💛', '🫂'][Math.floor(Math.random() * 3)];
+            hug.style.position = 'fixed';
+            hug.style.left = Math.random() * window.innerWidth + 'px';
+            hug.style.top = window.innerHeight + 'px';
+            hug.style.fontSize = (30 + Math.random() * 30) + 'px';
+            hug.style.pointerEvents = 'none';
+            hug.style.zIndex = '9999';
+            hug.style.transition = 'all 3s ease-out';
+            document.body.appendChild(hug);
+            
+            setTimeout(() => {
+                hug.style.top = '-100px';
+                hug.style.transform = `rotate(${Math.random() * 720 - 360}deg)`;
+                hug.style.opacity = '0';
+            }, 50);
+            
+            setTimeout(() => {
+                hug.remove();
+            }, 3000);
+        }
+
+        // Make the main hug icon clickable too
+        hugIcon.addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = 'squeeze 0.8s ease-in-out';
+            }, 10);
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFloatingHug();
+                }, i * 150);
+            }
+        });
+
+        // Hover effects on reason cards
+        document.querySelectorAll('.reason-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02) rotate(1deg)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
